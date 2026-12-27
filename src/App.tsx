@@ -254,6 +254,44 @@ function Footer({ onBook }: { onBook: (specialty?: string) => void }) {
   return <footer className="imc-footer"><div className="route-width imc-footer-grid"><div><a className="imc-footer-brand" href="#home"><img src="/images/imc-logo.png" alt="" /><strong>Islamabad<br />Medical Center</strong></a><p className="imc-footer-tag">Patients are family.</p><p>{D.address}</p></div><nav aria-label="Departments"><h2>Departments</h2>{departments.map((entry) => <a href={`#${entry.id}`} key={entry.id}>{entry.short}</a>)}</nav><nav aria-label="Hospital"><h2>Hospital</h2>{[['home', 'Home'], ...navigation, ['emergency', 'Emergency']].map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}</nav><div><h2>Appointments</h2>{D.phones.map((number: string) => <a className="imc-footer-tel" href={tel(number)} key={number}>{number}</a>)}<button type="button" onClick={() => onBook()}>Ask reception to help you book</button><p>Emergency open 24 hours</p></div></div><div className="imc-footer-wordmark" aria-hidden="true">ISLAMABAD MEDICAL CENTER</div><div className="route-width imc-legal"><p>The information on this website is for general guidance and does not replace professional medical advice. In an emergency, please come to the hospital immediately.</p><p>© 2026 Islamabad Medical Center. All rights reserved.</p></div></footer>
 }
 
+const EASTER_EGG_PHRASE = 'maryammadethis'
+
+function EasterEgg() {
+  const [visible, setVisible] = useState(false)
+  const [confetti, setConfetti] = useState<{ left: number; color: string; delay: number; duration: number; rotate: number }[]>([])
+  const buffer = useRef('')
+  const hideTimer = useRef<number | undefined>(undefined)
+
+  useEffect(() => {
+    const colors = ['#271a89', '#157a6e', '#346fa0', '#c93431', '#f4b740', '#eaf4f2']
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.length !== 1) return
+      buffer.current = (buffer.current + event.key.toLowerCase()).slice(-EASTER_EGG_PHRASE.length)
+      if (buffer.current === EASTER_EGG_PHRASE) {
+        buffer.current = ''
+        setConfetti(Array.from({ length: 36 }, () => ({
+          left: Math.random() * 100,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          delay: Math.random() * 0.6,
+          duration: 2.6 + Math.random() * 1.8,
+          rotate: Math.random() * 360,
+        })))
+        setVisible(true)
+        window.clearTimeout(hideTimer.current)
+        hideTimer.current = window.setTimeout(() => setVisible(false), 4200)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => { window.removeEventListener('keydown', onKey); window.clearTimeout(hideTimer.current) }
+  }, [])
+
+  if (!visible) return null
+  return <div className="easter-egg" role="status" onClick={() => setVisible(false)}>
+    <div className="easter-egg-confetti" aria-hidden="true">{confetti.map((piece, index) => <span key={index} style={{ left: `${piece.left}%`, background: piece.color, animationDelay: `${piece.delay}s`, animationDuration: `${piece.duration}s`, transform: `rotate(${piece.rotate}deg)` }} />)}</div>
+    <p className="easter-egg-text">Maryam Gurya</p>
+  </div>
+}
+
 export default function App() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [bookFor, setBookFor] = useState('')
@@ -278,5 +316,5 @@ export default function App() {
         : page === 'doctors' ? <DoctorsPage onBook={openBooking} />
           : page === 'emergency' ? <EmergencyPage onBook={openBooking} />
           : page === 'contact' ? <ContactPage onBook={openBooking} /> : <HomePage onBook={openBooking} />
-  return <div className={page === 'home' ? 'page page-home' : 'page'}><div className="shell"><a className="skip-link" href="#main-content">Skip to content</a><Header page={page} openBooking={openBooking} /><main id="main-content" key={page}>{content}</main><Footer onBook={openBooking} /><div className="mobile-dock"><button type="button" onClick={() => openBooking()}><Phone size={18} />Call now</button><a href={D.map} target="_blank" rel="noreferrer"><MapPin size={18} />Directions</a></div><BookingDialog dialog={dialog} specialty={bookFor} /></div></div>
+  return <div className={page === 'home' ? 'page page-home' : 'page'}><div className="shell"><a className="skip-link" href="#main-content">Skip to content</a><Header page={page} openBooking={openBooking} /><main id="main-content" key={page}>{content}</main><Footer onBook={openBooking} /><div className="mobile-dock"><button type="button" onClick={() => openBooking()}><Phone size={18} />Call now</button><a href={D.map} target="_blank" rel="noreferrer"><MapPin size={18} />Directions</a></div><BookingDialog dialog={dialog} specialty={bookFor} /></div><EasterEgg /></div>
 }
