@@ -349,6 +349,7 @@ h1, h2, h3, p { margin-top: 0; }
 .route-recommendation button { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border: 0; border-radius: 50%; color: white; background: #201a67; cursor: pointer; }
 
 .route-dept-stack { display: grid; gap: 14px; }
+.route-dept-face { display: contents; }
 .route-dept-card { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 320px; overflow: hidden; border-radius: 27px; color: white; background: linear-gradient(115deg, #126b61, #429c94); text-decoration: none; transition: transform .25s; }
 .route-dept-card:nth-child(even) { background: linear-gradient(115deg, #2e6698, #647f9e); }
 .route-dept-card:hover { transform: translateY(-2px); }
@@ -747,14 +748,20 @@ a.home-booking-field:hover { background: #ffffff38; }
 .page-home .route-finder { margin: 0 25px; border-radius: 28px; background: #eff5fa; }
 .page-home .route-home-services { padding-top: clamp(58px, 8vw, 100px); }
 .page-home .route-home-services .route-section-heading { align-items: start; }
-.page-home .route-home-services .route-dept-stack { gap: 0; padding-bottom: 60px; perspective: 1000px; }
-.page-home .route-home-services .route-dept-card { position: relative; min-height: 380px; margin-top: -60px; border: 9px solid #ffffff; border-radius: 36px; grid-template-columns: 1fr 1fr; background: linear-gradient(135deg, #1c7a6e 0%, #2f5f6e 55%, #346fa0 100%); box-shadow: 0 46px 70px -34px #0d1b3355; transform: skewY(-3.5deg); }
-.page-home .route-home-services .route-dept-card::before { position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(#ffffff26 1.4px, transparent 1.4px); background-size: 20px 20px; background-position: -4px -4px; mix-blend-mode: overlay; content: ''; pointer-events: none; }
+.page-home .route-home-services .route-dept-stack { gap: 0; padding-bottom: 60px; perspective: 1400px; }
+.page-home .route-home-services .route-dept-card { position: relative; overflow: visible; min-height: 380px; margin-top: -48px; border: 9px solid transparent; border-radius: 36px; grid-template-columns: 1fr 1fr; background: transparent; box-shadow: none; transform: none; }
+.page-home .route-home-services .route-dept-card::before { content: none; }
+.page-home .route-home-services .route-dept-face { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; position: absolute; inset: -9px; z-index: 0; overflow: visible; border: 9px solid #ffffff; border-radius: 36px; background: linear-gradient(135deg, #1c7a6e 0%, #2f5f6e 55%, #346fa0 100%); box-shadow: 0 46px 70px -34px #0d1b3355; transform: perspective(1400px) rotateX(-6deg); transform-origin: 50% 0%; pointer-events: none; }
+.page-home .route-home-services .route-dept-face::before { position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(#ffffff26 1.4px, transparent 1.4px); background-size: 20px 20px; background-position: -4px -4px; mix-blend-mode: overlay; content: ''; pointer-events: none; }
 .page-home .route-home-services .route-dept-card:first-child { margin-top: 0; }
-.page-home .route-home-services .route-dept-card:nth-child(even) { background: linear-gradient(135deg, #271a89 0%, #2f5f8d 55%, #346fa0 100%); }
-.page-home .route-home-services .route-dept-card:hover { transform: skewY(-3.5deg) translateY(-10px); }
-.page-home .route-home-services .route-dept-card .route-dept-image { position: relative; z-index: 1; min-height: 250px; margin: 12px; border-radius: 27px; box-shadow: 0 18px 30px -14px #0d1b334d; transform: skewY(3.5deg); }
-.page-home .route-home-services .route-dept-copy { position: relative; z-index: 1; padding: 30px clamp(20px, 4vw, 52px); transform: skewY(3.5deg); }
+.page-home .route-home-services .route-dept-card:nth-child(even) { background: transparent; }
+.page-home .route-home-services .route-dept-card:nth-child(even) .route-dept-face { background: linear-gradient(135deg, #271a89 0%, #2f5f8d 55%, #346fa0 100%); }
+.page-home .route-home-services .route-dept-card:hover { transform: translateY(-10px); }
+.page-home .route-home-services .route-dept-face .route-dept-image { grid-column: 1; position: relative; z-index: 1; min-height: 250px; margin: 12px; overflow: hidden; border-radius: 27px; box-shadow: 0 18px 30px -14px #0d1b334d; }
+.page-home .route-home-services .route-dept-reverse .route-dept-face .route-dept-image { grid-column: 2; order: 0; }
+.page-home .route-home-services .route-dept-card .route-dept-image { position: relative; z-index: 1; min-height: 250px; margin: 12px; overflow: hidden; border-radius: 27px; box-shadow: 0 18px 30px -14px #0d1b334d; }
+.page-home .route-home-services .route-dept-copy { position: relative; z-index: 1; grid-column: 2; grid-row: 1; padding: 30px clamp(28px, 4.5vw, 64px); transform: none; }
+.page-home .route-home-services .route-dept-reverse .route-dept-copy { grid-column: 1; }
 .page-home .route-home-services .route-dept-copy strong { font-size: clamp(25px, 3vw, 39px); }
 .page-home .route-home-services .route-dept-copy .route-kicker { color: #eff5fa; }
 .page-home .route-home-services .route-other-depts { margin-top: 22px; }
@@ -806,8 +813,9 @@ a.home-booking-field:hover { background: #ffffff38; }
   .home-hero-hours { right: 17px; bottom: 17px; }
   .home-hero-photo > p { bottom: 28px; max-width: min(55%, 380px); }
   .home-trustbar-grid { grid-template-columns: 1fr; }
-  .page-home .route-home-services .route-dept-card { min-height: 260px; margin-top: -42px; }
-  .page-home .route-home-services .route-dept-card .route-dept-image { min-height: 190px; }
+  .page-home .route-home-services .route-dept-card { min-height: 260px; margin-top: -36px; }
+  .page-home .route-home-services .route-dept-card .route-dept-image,
+  .page-home .route-home-services .route-dept-face .route-dept-image { min-height: 190px; }
 }
 @media (max-width: 620px) {
   .page-home { padding: 5px; }
@@ -833,9 +841,13 @@ a.home-booking-field:hover { background: #ffffff38; }
   .home-book-submit { min-height: 46px; font-size: 13.5px; }
   .page-home .route-finder { margin: 0 2px; padding: 42px 0; }
   .page-home .route-home-services { padding-inline: 0; }
-  .page-home .route-home-services .route-dept-card { min-height: 0; margin-top: -20px; border-width: 5px; border-radius: 23px; grid-template-columns: 1fr; }
-  .page-home .route-home-services .route-dept-card .route-dept-image { height: 180px; min-height: 0; margin: 7px; }
-  .page-home .route-home-services .route-dept-copy { padding: 16px 18px 22px; }
+  .page-home .route-home-services .route-dept-card { min-height: 0; margin-top: -16px; border-width: 5px; border-radius: 23px; grid-template-columns: 1fr; grid-template-rows: 194px auto; }
+  .page-home .route-home-services .route-dept-face { inset: -5px; border-width: 5px; border-radius: 23px; grid-template-columns: 1fr; grid-template-rows: 194px auto; }
+  .page-home .route-home-services .route-dept-face .route-dept-image,
+  .page-home .route-home-services .route-dept-reverse .route-dept-face .route-dept-image,
+  .page-home .route-home-services .route-dept-card .route-dept-image { grid-column: 1; grid-row: 1; height: 180px; min-height: 0; margin: 7px; }
+  .page-home .route-home-services .route-dept-copy,
+  .page-home .route-home-services .route-dept-reverse .route-dept-copy { grid-column: 1; grid-row: 2; padding: 16px 22px 22px; }
   .page-home .route-home-services .route-dept-copy strong { font-size: 25px; }
   .page-home .route-home-services .route-other-depts { grid-template-columns: 1fr; }
   .home-closing { grid-template-columns: 1fr; min-height: 430px; margin: 5px 8px 17px; border-radius: 21px; }

@@ -109,7 +109,7 @@ function DepartmentStack({ onBook }: { onBook: (specialty?: string) => void }) {
   const featured = departments.filter((entry) => entry.lead)
   const other = departments.filter((entry) => !entry.lead)
   return <><div className="route-dept-stack">{featured.map((entry, index) => <a className={`route-dept-card ${index % 2 ? 'route-dept-reverse' : ''}`} href={`#${entry.id}`} key={entry.id}>
-    <span className="route-dept-image"><img src={`/images/${entry.id}.jpg`} alt={`${entry.name} at Islamabad Medical Center`} loading="lazy" /></span>
+    <span className="route-dept-face"><span className="route-dept-image"><img src={`/images/${entry.id}.jpg`} alt={`${entry.name} at Islamabad Medical Center`} loading="lazy" /></span></span>
     <span className="route-dept-copy"><span className="route-kicker">Department {String(index + 1).padStart(2, '0')}</span><strong>{entry.name}</strong><span>{entry.long}</span><span className="route-dept-more">Explore department <ArrowRight size={17} /></span></span>
   </a>)}</div><div className="route-other-depts">{other.map((entry) => { const Icon = pageIcons[entry.icon] ?? Stethoscope; return <a href={`#${entry.id}`} key={entry.id}><span><Icon size={20} /></span><div><strong>{entry.short}</strong><small>{entry.line}</small></div><ArrowRight size={17} /></a> })}<button type="button" onClick={() => onBook()}><span><Phone size={20} /></span><div><strong>Not sure where to start?</strong><small>Call reception and describe your concern.</small></div><ArrowRight size={17} /></button></div></>
 }
